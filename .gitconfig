@@ -1,28 +1,16 @@
 [user]
   name = Jeffrey Böhm
   email = hello@jeffrey-boehm.de
-  signingkey = /Users/jeff/.ssh/id_rsa.pub
-
 [core]
   excludesfile = /Users/jeff/.gitignore
-	autocrlf = input
-
+  autocrlf = input
 [commit]
   template = /Users/jeff/.stCommitMsg
-
 [init]
   defaultBranch = main
-
-[gpg]
-  format = ssh
-
-[gpg "ssh"]
-  program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
-
 [commit]
-  gpgsign = true
-
+  gpgsign = false
 [pull]
   rebase = true
 [push]
-	autoSetupRemote = true
+  autoSetupRemote = true

@@ -12,6 +12,14 @@ if [ -d "$HOME/.local/bin" ]; then
 	export PATH="$HOME/.local/bin:$PATH"
 fi
 
+if [ -r "$HOME/.local_zsh_profile" ]; then
+	. "$HOME/.local_zsh_profile"
+fi
+
+if [ -r "$HOME/.aliases" ]; then
+	source "$HOME/.aliases"
+fi
+
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 export ZSH_CUSTOM="$HOME/Documents/dotfiles/custom"
@@ -53,7 +61,7 @@ ZSH_THEME="ys"
 # DISABLE_AUTO_TITLE="true"
 
 # Uncomment the following line to enable command auto-correction.
-ENABLE_CORRECTION="true"
+# ENABLE_CORRECTION="true"
 
 # Uncomment the following line to display red dots whilst waiting for completion.
 # You can also set it to another string to have that shown instead of the default red dots.
@@ -84,11 +92,6 @@ ENABLE_CORRECTION="true"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(docker docker-compose git ssh zsh-autosuggestions zsh-you-should-use)
 
-# Conditionally enable direnv if it exists
-if [ -f "/opt/homebrew/bin/direnv" ]; then
-	plugins+=(direnv)
-fi
-
 source $ZSH/oh-my-zsh.sh
 
 # User Aliases
@@ -116,3 +119,7 @@ function o() {
 		open "$@"
 	fi
 }
+
+# Delete DNS Cache (MacOS)
+
+alias dns-cache="sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder"
